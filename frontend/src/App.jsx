@@ -42,6 +42,14 @@ export default function App() {
     document.body.style.overflow = activePage ? 'hidden' : '';
     document.documentElement.classList.toggle('as-in-page', !!activePage);
     document.title = activePage ? `${TITLES[activePage] || 'YANF'} | YANF` : "YANF | Youth As Nations' Front";
+    // Google Analytics: the site changes pages without reloading, so record each page view here
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: window.location.origin + window.location.pathname + (activePage ? `#${activePage}` : ''),
+        page_path: activePage ? `/${activePage.replace(/^page-/, '')}` : '/',
+      });
+    }
   }, [activePage]);
 
   const navigateTo = useCallback((path) => {
