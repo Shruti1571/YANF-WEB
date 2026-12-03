@@ -7,11 +7,12 @@ import './styles/desk.css';
 import './styles/assembly.css';
 import './styles/ia.css';
 import './styles/gallery.css';
+import './styles/privacy.css';
 
 const TITLES = {
   'page-about': 'About', 'page-mun': 'Model United Nations', 'page-debates': 'Parliamentary Debates', 'page-youth-parliament': 'Youth Parliament',
   'page-innovation': 'Innovation Assembly', 'page-resources': 'Resources', 'page-certificates': 'Certificates', 'page-blogs': 'Blogs',
-  'page-hall-of-fame': 'Hall of Fame', 'page-gallery': 'Gallery', 'page-contact': 'Contact', 'page-admin': 'Admin',
+  'page-hall-of-fame': 'Hall of Fame', 'page-gallery': 'Gallery', 'page-contact': 'Contact', 'page-privacy': 'Privacy Policy', 'page-admin': 'Admin',
 };
 
 export default function App() {
