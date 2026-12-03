@@ -6,14 +6,14 @@ import PublicBlogPage from './PublicBlogPage';
 import PublicCertificateVerification from './PublicCertificateVerification';
 import ProgramPage from './assembly/ProgramPage';
 import IAPage from './assembly/IAPage';
-import { AboutPage, ResourcesPage, ContactPage } from './assembly/InfoPages';
+import { AboutPage, ResourcesPage, ContactPage, PrivacyPage } from './assembly/InfoPages';
 import { AssemblyFooter } from './assembly/common';
 
 // Every inner page is a full-screen scroll container (kept for deep links such as
 // #page-blogs/<slug> and #page-certificates?id=…). Only the open page is mounted.
 const PAGES = [
   'page-about', 'page-mun', 'page-debates', 'page-youth-parliament', 'page-innovation', 'page-resources',
-  'page-certificates', 'page-blogs', 'page-hall-of-fame', 'page-gallery', 'page-contact', 'page-admin',
+  'page-certificates', 'page-blogs', 'page-hall-of-fame', 'page-gallery', 'page-contact', 'page-privacy', 'page-admin',
 ];
 
 export default function PageOverlays({ activePage, onClose, onNavigate }) {
@@ -42,6 +42,7 @@ export default function PageOverlays({ activePage, onClose, onNavigate }) {
       case 'page-hall-of-fame': return <div className="as-skin as-skin-hof"><HallOfFame onClose={onClose} onNavigate={onNavigate} /></div>;
       case 'page-gallery': return <GalleryPage onNavigate={onNavigate} />;
       case 'page-contact': return <ContactPage onNavigate={onNavigate} />;
+      case 'page-privacy': return <PrivacyPage onNavigate={onNavigate} />;
       case 'page-admin': return <AdminPanel onNavigate={onNavigate} />;
       default: return null;
     }

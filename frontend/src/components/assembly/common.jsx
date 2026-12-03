@@ -112,11 +112,11 @@ export function AssemblyFooter({ onNavigate }) {
       <div className="as-foot-top">
         <div className="as-foot-brand"><img className="as-foot-logo" src="/brand/yanf-logo-reversed.png" alt="YANF, Youth As Nations' Front" /><p className="as-say">Built in classrooms.<br />Tested in assemblies.</p></div>
         <div><h5>Programs</h5><ul>{l('page-mun', 'Model United Nations')}{l('page-debates', 'Parliamentary Debates')}{l('page-youth-parliament', 'Yuva Sansad')}{l('page-innovation', 'Innovation Assembly')}</ul></div>
-        <div><h5>Explore</h5><ul>{l('page-about', 'About')}{l('page-gallery', 'Gallery')}{l('page-hall-of-fame', 'Hall of Fame')}{l('page-blogs', 'Blogs')}{l('page-certificates', 'Certificates')}{l('page-resources', 'Resources')}</ul></div>
+        <div><h5>Explore</h5><ul>{l('page-about', 'About')}{l('page-gallery', 'Gallery')}{l('page-hall-of-fame', 'Hall of Fame')}{l('page-blogs', 'Blogs')}{l('page-certificates', 'Certificates')}{l('page-resources', 'Resources')}{l('page-privacy', 'Privacy Policy')}</ul></div>
         <div><h5>Contact</h5><ul><li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li><li><a href="mailto:hello@yanfglobal.com">hello@yanfglobal.com</a></li>{l('page-contact', 'Register interest')}</ul></div>
       </div>
       <div className="as-wordmark" ref={ref} aria-hidden="true"><span>Y</span><span>A</span><span>N</span><span>F</span></div>
-      <div className="as-foot-bottom"><span>© 2026 Youth As Nations' Front</span><span>Where potential meets purpose.</span></div>
+      <div className="as-foot-bottom"><span>© 2026 Youth As Nations' Front <a className="as-foot-legal" href="#page-privacy" onClick={go(onNavigate, 'page-privacy')}>Privacy Policy</a></span><span>Where potential meets purpose.</span></div>
     </footer>
   );
 }

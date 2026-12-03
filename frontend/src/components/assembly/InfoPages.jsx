@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Painter, AssemblyFooter } from './common';
 import { useReveal, go, CONTACT_EMAIL } from './utils';
 import { CHAMBERS } from './objects';
+import { PRIVACY_HTML, PRIVACY_TOC, PRIVACY_UPDATED } from '../../data/privacyPolicy';
 
 const PAGES = ['page-mun', 'page-debates', 'page-youth-parliament', 'page-innovation'];
 
@@ -132,6 +133,43 @@ export function ContactPage({ onNavigate }) {
           <div className="ct-card ct-card-dark rv"><p className="as-eyebrow">Not sure which program?</p><p>Start with <a href="#page-mun" onClick={go(onNavigate, 'page-mun')}>Model United Nations</a>, no prior experience needed.</p></div>
         </aside>
       </section>
+      <AssemblyFooter onNavigate={onNavigate} />
+    </div>
+  );
+}
+
+/* ---------------- PRIVACY POLICY ---------------- */
+export function PrivacyPage({ onNavigate }) {
+  const root = useRef(null);
+  const [active, setActive] = useState(PRIVACY_TOC[0].id);
+  useEffect(() => {
+    const el = root.current; const scroller = el.closest('.page');
+    if (!scroller) return undefined;
+    const heads = [...el.querySelectorAll('.pp-body h2[id]')]; let raf = 0;
+    const update = () => { raf = 0; const line = window.innerHeight * 0.3; let cur = heads[0]; heads.forEach((h) => { if (h.getBoundingClientRect().top <= line) cur = h; }); if (cur) setActive(cur.id); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    scroller.addEventListener('scroll', on, { passive: true }); update();
+    return () => { scroller.removeEventListener('scroll', on); cancelAnimationFrame(raf); };
+  }, []);
+  const jump = (id) => (e) => { e.preventDefault(); const h = root.current.querySelector(`#${id}`); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  return (
+    <div className="as-info as-privacy" ref={root}>
+      <header className="pp-head">
+        <p className="as-eyebrow">Legal</p>
+        <h1>Privacy <em>Policy</em></h1>
+        <p className="pp-meta">Youth As Nations&rsquo; Front <i>·</i> Last updated {PRIVACY_UPDATED}</p>
+        <p className="pp-intro">How YANF collects, uses and protects personal data, including the extra care we take for students under 18. Questions? Write to <a href="mailto:hello@yanfglobal.com">hello@yanfglobal.com</a>.</p>
+      </header>
+      <div className="pp-layout">
+        <nav className="pp-toc" aria-label="Privacy policy sections">
+          <p className="as-eyebrow">Contents</p>
+          <ol>{PRIVACY_TOC.map((t, i) => (
+            <li key={t.id}><a href={`#${t.id}`} onClick={jump(t.id)} className={active === t.id ? 'on' : ''}><span>{i + 1}</span>{t.title}</a></li>
+          ))}</ol>
+        </nav>
+        {/* Static policy text written by YANF (src/data/privacyPolicy.js), not user input. */}
+        <article className="pp-body" dangerouslySetInnerHTML={{ __html: PRIVACY_HTML }} />
+      </div>
       <AssemblyFooter onNavigate={onNavigate} />
     </div>
   );
