@@ -29,7 +29,7 @@
 @keyframes iax-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 
 /* ---------- IGNITION hero ---------- */
-.iax-hero { position: relative; height: 560vh; --hp: 0; padding: 0 !important; }
+.iax-hero { position: relative; height: 420vh; --hp: 0; padding: 0 !important; }
 .iax-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #050507; }
 .iax-canvas { position: absolute; inset: 0; }
 .iax-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 60% 50%, transparent 40%, rgb(5 5 7 / .85) 100%), linear-gradient(90deg, rgb(5 5 7 / .7), transparent 50%); }
@@ -126,7 +126,7 @@
 @keyframes gx-spin { to { transform: rotate(360deg); } }
 
 /* horizontal pipeline */
-.iax-how { position: relative; height: 340vh; padding: 0 !important; --tp: 0; }
+.iax-how { position: relative; height: 280vh; padding: 0 !important; --tp: 0; }
 .iax-how-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 6svh;
   background: radial-gradient(ellipse 60% 50% at 80% 20%, rgb(155 140 255 / .12), transparent 70%), #07070b; }
 .iax-how-head { padding: 0 var(--gutR) 0 var(--gut); }

@@ -27,6 +27,14 @@ export function AssemblyNav({ onNavigate, activePage }) {
   const [open, setOpen] = useState(false);
   const firstLink = useRef(null);
   const slot = useRef(null), sq = useRef(null);
+  /* once the page is scrolled, a soft blurred band sits behind the bar so page text never collides with it */
+  useEffect(() => {
+    let raf = 0;
+    const sync = () => { raf = 0; const el = activePage ? document.getElementById(activePage) : document.scrollingElement; document.documentElement.classList.toggle('as-scrolled', !!el && el.scrollTop > 24); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(sync); };
+    document.addEventListener('scroll', on, { capture: true, passive: true }); sync();
+    return () => { document.removeEventListener('scroll', on, { capture: true }); cancelAnimationFrame(raf); };
+  }, [activePage]);
   /* the blue squares sit outside the colour-flipping bar so they always stay YANF blue */
   useEffect(() => {
     const place = () => { const a = slot.current, b = sq.current; if (!a || !b) return; const r = a.getBoundingClientRect(); b.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; };
@@ -46,6 +54,7 @@ export function AssemblyNav({ onNavigate, activePage }) {
 
   return (
     <>
+      <div className="as-nav-veil" aria-hidden="true" />
       <header className="as-nav">
         <div className="as-nav-l">
           <button type="button" className="as-menu-btn" aria-expanded={open} aria-controls="as-menu" onClick={() => setOpen(true)}>

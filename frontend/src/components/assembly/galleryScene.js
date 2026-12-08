@@ -8,7 +8,7 @@ export function mountArchive(host, photos, { getProgress, onOpen, reduce }) {
   let r;
   try { r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
   catch (e) { console.warn('archive: no WebGL', e); canvas.remove(); return () => {}; }
-  const DPR = Math.min(window.devicePixelRatio || 1, phone ? 1.6 : 2);
+  const DPR = Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 1.5);
   r.setPixelRatio(DPR); r.setClearColor(0x07060a, 1); r.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x07060a, 4, 13);
   const cam = new THREE.PerspectiveCamera(phone ? 62 : 52, 1, 0.1, 60);
