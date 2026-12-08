@@ -77,7 +77,7 @@ export function mountIgnition(host, getProgress, reduce) {
   let r;
   try { r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' }); }
   catch (e) { console.warn('ignition: no WebGL', e); canvas.remove(); return () => {}; }
-  const DPR = Math.min(window.devicePixelRatio || 1, phone ? 1.6 : 2);
+  const DPR = Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 1.5);
   r.setPixelRatio(DPR); r.setClearColor(0x050507, 1); r.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(36, 1, 0.1, 100); cam.position.set(0, 0.15, 6.2);
   const geo = new THREE.BufferGeometry();

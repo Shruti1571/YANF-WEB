@@ -36,7 +36,7 @@ export default function Home({ onNavigate, paused }) {
     vio.observe(vid);
     if (REDUCE) { el.querySelector('.as-curtain')?.remove(); return () => { vio.disconnect(); scenes.destroy(); }; }
 
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, prevent: (node) => !!node.closest?.('.page, .as-menu') });
+    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, touchMultiplier: 1, prevent: (node) => !!node.closest?.('.page, .as-menu') });
     ctl.current.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (t) => lenis.raf(t * 1000);
@@ -45,7 +45,7 @@ export default function Home({ onNavigate, paused }) {
     const ctx = gsap.context(() => {
       const ST = (sel, tl, extra = {}) => {
         const key = sel.slice(1), user = extra.onUpdate;
-        return ScrollTrigger.create(Object.assign({ trigger: sel, start: 'top top', end: 'bottom bottom', scrub: true, animation: tl }, extra, { onUpdate: s => { P[key] = s.progress; if (user) user(s); } }));
+        return ScrollTrigger.create(Object.assign({ trigger: sel, start: 'top top', end: 'bottom bottom', scrub: 0.6, animation: tl }, extra, { onUpdate: s => { P[key] = s.progress; if (user) user(s); } }));
       };
       // intro (once per visit)
       const curtain = el.querySelector('.as-curtain');

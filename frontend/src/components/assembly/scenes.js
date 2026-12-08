@@ -10,7 +10,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const PHONE = typeof window !== 'undefined' && innerWidth < 760;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const P = (window.YANF_P = window.YANF_P || {});
-const DPR = Math.min(devicePixelRatio || 1, PHONE ? 1.6 : 2);
+const DPR = Math.min(devicePixelRatio || 1, PHONE ? 1.25 : 1.5); // capped: full Retina resolution + bloom drops frames while scrolling
 const D2R = Math.PI / 180;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
